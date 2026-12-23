@@ -1,6 +1,6 @@
 import * as core from './core.js';
 import { PASSAGES, PROJECTS, SKILLS } from './cv.js';
-import { terrain, COLOURS, token } from './terrain.js';
+import { terrain, COLOURS } from './terrain.js';
 import { setupTerminal } from './terminal.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -126,116 +126,7 @@ part('tax', () => {
   draw();
 });
 
-/* ---------- canvas helper ---------- */
-function canvas(el, ratio, draw) {
-  const c = el.getContext('2d'); let w = 0, h = 0;
-  const redraw = () => { if (w) { const d = Math.min(2, devicePixelRatio || 1); c.setTransform(d, 0, 0, d, 0, 0); c.clearRect(0, 0, w, h); draw(c, w, h); } };
-  new ResizeObserver(() => {
-    const nw = el.clientWidth; if (!nw || nw === w) return;
-    w = nw; h = typeof ratio === 'function' ? ratio(w) : w * ratio;
-    const d = Math.min(2, devicePixelRatio || 1);
-    el.style.height = h + 'px'; el.width = Math.round(w * d); el.height = Math.round(h * d); redraw();
-  }).observe(el);
-  return redraw;
-}
-
-/* ---------- Adversarial testing ---------- */
-part('hunt', () => {
-  const C = core.CELLS, mapEl = $('#map'), text = $('#road-text');
-  let tests = [], who, revealed = null, showAll = false, cursor = [0.5, 0.5], play = null, run = 0;
-  const fresh = () => ({ you: { name: 'You', tries: 0, found: new Set() }, random: { name: 'Random search', tries: 0, found: new Set() }, evolution: { name: 'Evolution strategy', tries: 0, found: new Set() } });
-  const [gold, crimson, azul, soft, white, ground] = ['gold', 'crimson', 'azul', 'soft', 'text', 'ground'].map(token);
-
-  const drawMap = canvas(mapEl, 0.62, (c, w, h) => {
-    const cw = w / C, ch = h / C;
-    c.fillStyle = '#271a1b'; c.fillRect(0, 0, w, h);
-    if (showAll) {
-      const n = 72; revealed ??= Array.from({ length: n * n }, (_, i) => core.judge(((i % n) + 0.5) / n, (Math.floor(i / n) + 0.5) / n).kind);
-      revealed.forEach((k, i) => { if (k === 'safe') return; c.fillStyle = k === 'valid' ? '#6d4f20' : '#67222a'; c.fillRect(((i % n) / n) * w, h - ((Math.floor(i / n) + 1) / n) * h, w / n + 0.6, h / n + 0.6); });
-    }
-    c.strokeStyle = 'rgba(232,235,241,.08)'; c.lineWidth = 1; c.beginPath();
-    for (let i = 1; i < C; i++) { c.moveTo(i * cw, 0); c.lineTo(i * cw, h); c.moveTo(0, i * ch); c.lineTo(w, i * ch); }
-    c.stroke();
-    for (const t of tests) if (t.kind === 'valid') { const x = t.cell % C, y = Math.floor(t.cell / C); c.fillStyle = gold; c.fillRect(x * cw + 1, h - (y + 1) * ch + 1, cw - 2, ch - 2); }
-    for (const t of tests) {
-      const x = t.u * w, y = h - t.w * h;
-      if (t.kind === 'safe') { c.strokeStyle = soft; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, 3.5, 0, 7); c.stroke(); }
-      if (t.kind === 'unavoidable') { c.strokeStyle = ground; c.lineWidth = 5.5; c.beginPath(); c.moveTo(x - 4, y - 4); c.lineTo(x + 4, y + 4); c.moveTo(x + 4, y - 4); c.lineTo(x - 4, y + 4); c.stroke(); c.strokeStyle = crimson; c.lineWidth = 2.5; c.stroke(); }
-      if (t.kind === 'valid') { c.fillStyle = ground; c.beginPath(); c.arc(x, y, 2.5, 0, 7); c.fill(); }
-    }
-    if (play) { c.strokeStyle = white; c.lineWidth = 2.5; c.beginPath(); c.arc(play.r.u * w, h - play.r.w * h, 9, 0, 7); c.stroke(); }
-    if (document.activeElement === mapEl) { const x = cursor[0] * w, y = h - cursor[1] * h; c.strokeStyle = white; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 9, y); c.lineTo(x + 9, y); c.moveTo(x, y - 9); c.lineTo(x, y + 9); c.stroke(); }
-  });
-
-  const drawRoad = canvas($('#road'), w => core.clamp(w * 0.17, 110, 190), (c, w, h) => {
-    const f = play && play.frames[Math.min(play.i, play.frames.length - 1)];
-    const m = w / (w < 600 ? 46 : 78), ego = f ? f.ego : 0, x0 = w * 0.16, X = s => x0 + (s - ego) * m, lane = h * 0.36, mid = h * 0.7;
-    c.fillStyle = '#2a2223'; c.fillRect(0, 0, w, h);
-    c.fillStyle = '#8b8587'; c.fillRect(0, h * 0.1, w, 3); c.fillRect(0, h * 0.9 - 3, w, 3);
-    for (let s = -((ego * m) % (9 * m)) - 9 * m; s < w; s += 9 * m) c.fillRect(s, h * 0.5 - 1.5, 4 * m, 3);
-    const car = (x, y, col, glass, stop) => {
-      const L = 4.6 * m, T = Math.min(2 * m, h * 0.24);
-      c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.roundRect(x - L + 3, y - T / 2 + 5, L, T, T * 0.28); c.fill();
-      c.fillStyle = col; c.beginPath(); c.roundRect(x - L, y - T / 2, L, T, T * 0.28); c.fill();
-      c.fillStyle = glass; c.beginPath(); c.roundRect(x - L * 0.42, y - T * 0.38, L * 0.16, T * 0.76, 2); c.fill(); c.beginPath(); c.roundRect(x - L * 0.86, y - T * 0.36, L * 0.1, T * 0.72, 2); c.fill();
-      if (stop) { c.fillStyle = crimson; c.fillRect(x - L - 1, y - T * 0.42, 4, T * 0.26); c.fillRect(x - L - 1, y + T * 0.16, 4, T * 0.26); }
-    };
-    const lead = f ? f.lead : 14, t = f ? f.t : 9, side = f ? core.clamp(1 - t / 0.55, 0, 1) : 0;
-    // `lead` is the rear bumper of the other car, `ego` the front bumper of ours
-    car(X(lead) + 4.6 * m, mid - side * lane, gold, ground, f && f.t > 0.5 && f.lv > 0);
-    car(X(ego), mid, azul, ground, f && f.a < -1);
-    if (f && play.r.kind !== 'safe' && play.i >= play.frames.length - 1) {
-      c.fillStyle = crimson; c.beginPath(); for (let i = 0; i < 18; i++) { const a = (i / 18) * 6.283, r = (i % 2 ? 0.45 : 1) * h * 0.23; c.lineTo(X(ego) + Math.cos(a) * r, mid + Math.sin(a) * r); } c.closePath(); c.fill();
-      c.fillStyle = ground; c.font = `700 ${Math.round(h * 0.1)}px Plex, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('crash', X(ego), mid); c.textAlign = 'left';
-    }
-  });
-
-  const score = () => { $('#score').innerHTML = Object.values(who).map(p => `<tr><th scope="row">${p.name}</th><td>${p.tries}</td><td><b>${p.found.size}</b></td></tr>`).join(''); };
-  function add(id, r) { const p = who[id]; p.tries++; const isNew = r.kind === 'valid' && !p.found.has(r.cell); if (r.kind === 'valid') p.found.add(r.cell); tests.push(r); return isNew; }
-  function animate(r, isNew) {
-    play = { r, i: 0, frames: core.drive(r.gap, r.brake, 'test', true).frames };
-    const mine = play, scene = `Gap ${r.gap.toFixed(1)} m, braking ${r.brake.toFixed(1)} m/s².`;
-    const end = { safe: `${scene} The driver coped${r.ttc < 90 ? `, with ${r.ttc.toFixed(1)} s to spare at the closest point` : ''}.`, valid: `${scene} Crash. The reference driver avoids this one, so it counts. ${isNew ? 'New failure found.' : 'You already had this kind.'}`, unavoidable: `${scene} Crash, but the reference driver crashes here too. That makes it unavoidable, so no points.` }[r.kind];
-    if (calm.matches) { play.i = play.frames.length - 1; text.textContent = end; drawRoad(); drawMap(); return; }
-    text.textContent = scene; drawMap();
-    let last = performance.now();
-    (function tick(now) {
-      if (play !== mine) return;
-      mine.i += Math.max(0, now - last) / 50 * 1.25; last = now;
-      const done = mine.i >= mine.frames.length - 1;
-      const shown = mine.i; mine.i = Math.floor(shown); drawRoad(); mine.i = shown;
-      if (done) { mine.i = mine.frames.length - 1; drawRoad(); text.textContent = end; } else requestAnimationFrame(tick);
-    })(last);
-  }
-  function you(u, w) { const r = core.judge(u, w), isNew = add('you', r); score(); animate(r, isNew); }
-  function hunt(id) {
-    const g = core.rng((Math.random() * 1e9) | 0), q = id === 'random' ? core.randomSearcher(g) : core.evolutionSearcher(g), mine = ++run;
-    who[id] = fresh()[id]; tests = []; play = null;
-    text.textContent = id === 'random' ? 'Random search tries scenes with no memory of what worked.' : 'The evolution strategy samples around its best scenes, and moves on once it has found a failure.';
-    let n = 0;
-    const step = () => {
-      if (mine !== run) return;
-      const r = core.judge(...q.next()); q.tell(r); add(id, r); n++;
-      if (!calm.matches || n === 60) { score(); drawMap(); }
-      if (n < 60) calm.matches ? step() : setTimeout(step, 45);
-      else text.textContent = `${who[id].name} found ${who[id].found.size} different failures in 60 tries.` + (who.random.tries && who.evolution.tries ? ` Score so far: random ${who.random.found.size}, evolution ${who.evolution.found.size}. One run is luck, so the real study repeats each method over 10 seeds.` : '');
-    };
-    step();
-  }
-  mapEl.onclick = e => { const b = mapEl.getBoundingClientRect(); run++; cursor = [(e.clientX - b.left) / b.width, 1 - (e.clientY - b.top) / b.height]; you(...cursor); };
-  mapEl.onkeydown = e => {
-    const d = { ArrowLeft: [-1, 0], ArrowRight: [1, 0], ArrowUp: [0, 1], ArrowDown: [0, -1] }[e.key];
-    if (d) cursor = cursor.map((v, i) => core.clamp(v + d[i] / 36, 0.01, 0.99)); else if (e.key === 'Enter' || e.key === ' ') { run++; you(...cursor); } else return;
-    e.preventDefault(); drawMap();
-  };
-  mapEl.onfocus = mapEl.onblur = () => drawMap();
-  $$('[data-hunt]').forEach(b => { b.onclick = () => hunt(b.dataset.hunt); });
-  $('#reveal').onclick = e => { showAll = !showAll; e.target.setAttribute('aria-pressed', showAll); e.target.textContent = showAll ? 'Hide the map' : 'Reveal the map'; drawMap(); };
-  function reset() { run++; who = fresh(); tests = []; play = null; score(); drawMap(); drawRoad(); text.textContent = 'Click anywhere on the map to run your first test.'; }
-  $('#again').onclick = reset;
-  reset();
-});
-
+/* ---------- Adversarial testing: the clip and the real results ---------- */
 part('video', () => {
   const v = $('#drive'), b = $('#drive-play');
   const sync = () => { b.textContent = v.paused ? 'Play' : 'Pause'; };

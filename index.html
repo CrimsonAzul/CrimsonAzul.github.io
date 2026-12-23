@@ -112,40 +112,23 @@
 
 <section id="adversarial" class="warm">
   <div class="head">
-    <h2>Can you break this driver?</h2>
-    <p>My capstone trains a reinforcement learning agent to hunt for the failures of a self-driving policy. Here's a toy version to play with. A car cuts in, then brakes. Click the map to choose how close and how hard. You score when the driver crashes and a better driver would not have.</p>
+    <h2>Finding where a self-driving car fails</h2>
+    <p>My capstone trains a reinforcement learning agent to search for scenes where a self-driving policy crashes or gets stuck. A failure only counts if another driver can avoid it and it repeats exactly on replay.</p>
     <p class="links"><a href="https://github.com/CrimsonAzul/adversarial-av-testing">Code and full study on GitHub</a></p>
   </div>
-  <canvas id="road" role="img" aria-label="Top view of the road during the last test"></canvas>
-  <p id="road-text" class="road-text" aria-live="polite">Click anywhere on the map to run your first test.</p>
-  <div class="hunt">
-    <div class="mapbox">
-      <canvas id="map" tabindex="0" role="application" aria-label="Map of scenes. Left to right: gap when the car cuts in, 3 to 30 metres. Bottom to top: braking, 2 to 6 metres per second squared. Use the arrow keys to move and Enter to test."></canvas>
-      <p class="axis"><span>3 m gap</span><span>Up: harder braking</span><span>30 m gap</span></p>
-    </div>
+  <div class="study">
+    <figure>
+      <h3>The driver under test</h3>
+      <p>Trained with PPO in the MetaDrive simulator, 1.36M parameters. It succeeds on 98.2% of 495 unseen scenes of the easy tier, so its failures are hard to find.</p>
+      <video id="drive" src="img/driver.mp4" poster="img/driver.jpg" muted loop playsinline preload="none" aria-label="Three scenes seen from above, with the trained driver at the bottom of each"></video>
+      <figcaption><span>Lead car brakes hard</span><span>Broken-down car ahead</span><span>Car cuts in from the left</span></figcaption>
+      <button id="drive-play" type="button" class="textbtn">Play</button>
+    </figure>
     <div>
-      <table class="score"><caption>Different failures found</caption>
-        <thead><tr><th scope="col">Who</th><th scope="col">Tries</th><th scope="col">Found</th></tr></thead>
-        <tbody id="score"></tbody></table>
-      <div class="buttons">
-        <button class="btn" type="button" data-hunt="random">Random, 60 tries</button>
-        <button class="btn" type="button" data-hunt="evolution">Evolution, 60 tries</button>
-        <button class="btn line" type="button" id="reveal" aria-pressed="false">Reveal the map</button>
-        <button class="btn line" type="button" id="again">Start again</button>
-      </div>
-      <ul class="key"><li><i class="k-valid"></i>Failure a better driver avoids</li><li><i class="k-un"></i>Crash the better driver can't avoid either, no points</li><li><i class="k-safe"></i>The driver coped</li></ul>
-    </div>
-  </div>
-  <div class="two real">
-    <div>
-      <h3>The real study: same budget, four searchers</h3>
-      <p>Unique failures found per 1,000 simulated drives in MetaDrive. Each dot is one of 10 seeds, the bar marks the mean.</p>
+      <h3>The study: same budget, four searchers</h3>
+      <p>Unique failures found per 1,000 simulated drives. Each dot is one of 10 seeds, the bar marks the mean.</p>
       <div id="strip"></div>
     </div>
-    <figure>
-      <video id="drive" src="img/driver.mp4" poster="img/driver.jpg" muted loop playsinline preload="none" aria-label="The trained driver handling a braking car, a broken-down car and a cut-in, seen from above"></video>
-      <figcaption>The driver under test: PPO, 1.36M parameters, 98.2% success on 495 unseen scenes of the easy tier. <button id="drive-play" type="button" class="textbtn">Play</button></figcaption>
-    </figure>
   </div>
 </section>
 

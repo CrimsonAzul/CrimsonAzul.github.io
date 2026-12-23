@@ -11,7 +11,7 @@ Plain HTML, CSS and JavaScript, with no framework and no build step. GitHub Page
 | Loss surface | SGD, Momentum, Adam and random search racing on a WebGL2 surface |
 | Ask my CV | BM25 search over my CV and READMEs, with citations and a refusal threshold |
 | Tax calculator | A port of `fiscal.py` from [dar-en-clair](https://github.com/CrimsonAzul/dar-en-clair) |
-| Break the driver | A toy car-following simulator, random search and an evolution strategy. The chart next to it uses the real results of [adversarial-av-testing](https://github.com/CrimsonAzul/adversarial-av-testing) |
+| Self-driving study | The real results of [adversarial-av-testing](https://github.com/CrimsonAzul/adversarial-av-testing), one dot per seed, and the driver filmed in three scenes |
 | Federated learning | The Dirichlet split from [FederatedLearning-NonIID](https://github.com/CrimsonAzul/FederatedLearning-NonIID) and the accuracy curves of its real runs |
 | Windows programs | The Wi-Fi score and the fan safety floor, with the same formulas as the C# code |
 | Terminal | Press the backtick key |

@@ -49,24 +49,6 @@ test('the federated split hands out every sample once, and skew grows as alpha f
   assert.ok(iid < 0.15 && iid < mid && mid < skew && skew > 0.5, `${iid} ${mid} ${skew}`);
 });
 
-test('the toy scene space has safe, avoidable and unavoidable scenes', () => {
-  const n = { safe: 0, valid: 0, unavoidable: 0 };
-  for (let i = 0; i < 40; i++) for (let j = 0; j < 40; j++) n[c.judge((i + 0.5) / 40, (j + 0.5) / 40).kind]++;
-  assert.ok(n.valid / 1600 > 0.06 && n.valid / 1600 < 0.14, JSON.stringify(n));
-  assert.ok(n.unavoidable > 20 && n.unavoidable < 120, JSON.stringify(n));
-});
-
-test('evolution search beats random search on average in the toy', () => {
-  const run = (make, seed) => {
-    const g = c.rng(seed), q = make(g), found = new Set();
-    for (let i = 0; i < 60; i++) { const r = c.judge(...q.next()); q.tell(r); if (r.kind === 'valid') found.add(r.cell); }
-    return found.size;
-  };
-  let e = 0, r = 0;
-  for (let s = 0; s < 200; s++) { e += run(c.evolutionSearcher, s); r += run(c.randomSearcher, s); }
-  assert.ok(e > r * 1.2, `${e / 200} against ${r / 200}`);
-});
-
 test('optimisers go downhill', () => {
   for (const name of c.OPTIMISERS) {
     const o = c.optimiser(name, -0.42, 0.32, c.rng(3)), before = o.loss;
