@@ -2,8 +2,13 @@
 // No library. Without WebGL2 it falls back to a plain 2D canvas drawing.
 import { loss, optimiser, OPTIMISERS, clamp, rng } from './core.js';
 
-const RAMP = ['#0a1160', '#131d94', '#2230d2', '#4a5cf0', '#8496ff', '#c3ccff', '#f4f5ff', '#ffd3da', '#ff94a5', '#f2486a', '#cf1338', '#8d0826'];
-export const COLOURS = { SGD: '#0a0d33', Momentum: '#ffffff', Adam: '#ffd83d', Random: '#19c9a5' };
+// Colours come from the tokens in style.css, so there is one place to change them.
+export const token = name => getComputedStyle(document.documentElement).getPropertyValue('--' + name).trim();
+// Diverging scale for a dark page: azul valleys and crimson peaks are bright, the middle fades towards the ink.
+const RAMP = ['#7ab4fe', '#589aed', '#4482ce', '#3667a5', '#2f4e76', '#2e3c4d', '#4f3133', '#7a333b', '#a83a4b', '#d24a5e', '#f26074', '#ff8893'];
+const INK = token('ground'), WHITE = token('text');
+// Hues the surface doesn't use. Checked for colour blindness, and each racer also carries its name.
+export const COLOURS = { SGD: WHITE, Momentum: '#b06ee6', Adam: token('gold'), Random: '#2ba37a' };
 const HEIGHT = 0.66, BASE = -0.16, STEPS = 260;
 const rgb = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255);
 
@@ -81,9 +86,9 @@ export function terrain(gl2d, overlay, onRace) {
       precision highp float; in float h, side; in vec3 nn; out vec4 o; uniform vec3 ramp[12];
       void main(){ float k = h * 12.0; vec3 c = ramp[int(clamp(floor(k), 0.0, 11.0))];
         float line = 1.0 - smoothstep(0.35, 1.15, abs(fract(k + 0.5) - 0.5) / fwidth(k));
-        float light = side > 0.5 ? (abs(nn.x) > 0.5 ? 0.62 : 0.8) : 0.8 + 0.26 * clamp(dot(nn, normalize(vec3(-0.6, 0.75, 0.35))), 0.0, 1.0);
-        if (h < 0.0) { c = ramp[0]; line = 0.0; }
-        c = mix(c * light, h > 0.45 && h < 0.68 ? vec3(0.13, 0.19, 0.82) : vec3(1.0), line * (side > 0.5 ? 0.18 : 0.34));
+        float light = side > 0.5 ? (abs(nn.x) > 0.5 ? 0.42 : 0.56) : 0.74 + 0.36 * clamp(dot(nn, normalize(vec3(-0.6, 0.75, 0.35))), 0.0, 1.0);
+        if (h < 0.0) { c = ramp[4]; line = 0.0; }
+        c = mix(c * light, vec3(0.91, 0.92, 0.95), line * (side > 0.5 ? 0.12 : 0.26));
         o = vec4(min(c, 1.0), 1.0); }`);
     gl.linkProgram(prog); gl.useProgram(prog);
     gl.bindBuffer(gl.ARRAY_BUFFER, gl.createBuffer()); gl.bufferData(gl.ARRAY_BUFFER, new Float32Array(data), gl.STATIC_DRAW);
@@ -127,7 +132,7 @@ export function terrain(gl2d, overlay, onRace) {
         const at = project(p[0], p[1], p[2]); at[3] = cover;
         return at;
       });
-      for (const [width, colour] of [[5, r.name === 'SGD' ? 'rgba(255,255,255,.75)' : 'rgba(10,13,51,.55)'], [2.4, COLOURS[r.name]]]) {
+      for (const [width, colour] of [[5.5, 'rgba(11,14,20,.75)'], [2.6, COLOURS[r.name]]]) {
         ctx.lineWidth = width; ctx.strokeStyle = colour;
         for (let i = 1; i < pts.length;) {
           const under = pts[i][3];
@@ -142,11 +147,11 @@ export function terrain(gl2d, overlay, onRace) {
     }
     if (racers.length) {
       const [x, y] = project(...racers[0].path[0]);
-      ctx.fillStyle = '#fff'; ctx.strokeStyle = '#0a0d33'; ctx.lineWidth = 2;
+      ctx.fillStyle = WHITE; ctx.strokeStyle = INK; ctx.lineWidth = 2;
       ctx.beginPath(); ctx.arc(x, y, 4, 0, 7); ctx.fill(); ctx.stroke();
     }
     for (const r of racers) {
-      ctx.fillStyle = COLOURS[r.name]; ctx.strokeStyle = r.name === 'SGD' ? '#fff' : '#0a0d33'; ctx.lineWidth = 2.5;
+      ctx.fillStyle = COLOURS[r.name]; ctx.strokeStyle = INK; ctx.lineWidth = 2.5;
       ctx.beginPath(); ctx.arc(r.at[0], r.at[1], 8, 0, 7); ctx.fill(); ctx.stroke();
     }
     ctx.font = '600 13px Plex, sans-serif'; ctx.textBaseline = 'middle';
@@ -156,7 +161,7 @@ export function terrain(gl2d, overlay, onRace) {
       const right = r.at[0] + 14 + w < W - 6, x = right ? r.at[0] + 14 : r.at[0] - 14 - w;
       last = y;
       ctx.fillStyle = COLOURS[r.name]; ctx.beginPath(); ctx.roundRect(x, y - 10, w, 20, 3); ctx.fill();
-      ctx.fillStyle = r.name === 'SGD' ? '#fff' : '#0a0d33'; ctx.fillText(r.name, x + 7, y + 0.5);
+      ctx.fillStyle = INK; ctx.fillText(r.name, x + 7, y + 0.5);
     }
   }
 

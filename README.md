@@ -20,6 +20,7 @@ Plain HTML, CSS and JavaScript, with no framework and no build step. GitHub Page
 
 - `js/cv.js`: the facts the search box and the terminal quote, and the skill links
 - `index.html`: the text of the page
+- `style.css`: the colours are the tokens at the top, and the canvases read the same ones
 - `data/results.json`: the numbers behind the charts
 - `js/core.js`: the logic of every demo, with no page code in it
 

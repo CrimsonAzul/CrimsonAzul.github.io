@@ -12,7 +12,7 @@
 <meta property="og:description" content="AI and data engineering student in Marrakech. Projects you can try in the page. Open to a 6-month internship (PFE) from February 2027.">
 <meta property="og:image" content="https://crimsonazul.github.io/img/share.jpg">
 <meta name="twitter:card" content="summary_large_image">
-<meta name="theme-color" content="#2230d2">
+<meta name="theme-color" content="#0b0e14">
 <link rel="icon" href="img/icon.svg" type="image/svg+xml">
 <link rel="preload" href="fonts/cmu-serif-bold.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" href="fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
@@ -55,7 +55,7 @@
   </div>
 </header>
 
-<section id="ask" class="white">
+<section id="ask" class="raise">
   <div class="head">
     <h2>Ask my CV a question</h2>
     <p>This is a small search engine running in your browser, over <span id="n-passages">my CV and READMEs</span>. It quotes its sources and refuses when they don't cover the question, the same rule my RAG project follows. There's no language model here, and nothing you type leaves the page.</p>
@@ -63,7 +63,7 @@
   <div class="ask">
     <div>
       <form id="ask-form"><label for="ask-input">Your question, in English or French</label>
-        <div class="row"><input id="ask-input" type="text" autocomplete="off" maxlength="140" value="When is he available?"><button class="btn azul" type="submit">Ask</button></div></form>
+        <div class="row"><input id="ask-input" type="text" autocomplete="off" maxlength="140" value="When is he available?"><button class="btn" type="submit">Ask</button></div></form>
       <div id="ask-chips" class="chips"></div>
       <div id="ask-answer" aria-live="polite"><blockquote>I am looking for a 6-month final-year internship (PFE) in AI, NLP or Data Science, available from February 2027.</blockquote></div>
     </div>
@@ -74,7 +74,7 @@
   </div>
 </section>
 
-<section id="projects" class="tint">
+<section id="projects">
  <article id="dar-en-clair">
   <div class="head">
     <h2>Dar en Clair</h2>
@@ -110,7 +110,7 @@
  </article>
 </section>
 
-<section id="adversarial" class="crimson">
+<section id="adversarial" class="warm">
   <div class="head">
     <h2>Can you break this driver?</h2>
     <p>My capstone trains a reinforcement learning agent to hunt for the failures of a self-driving policy. Here's a toy version to play with. A car cuts in, then brakes. Click the map to choose how close and how hard. You score when the driver crashes and a better driver would not have.</p>
@@ -149,7 +149,7 @@
   </div>
 </section>
 
-<section id="federated" class="deep">
+<section id="federated" class="cool">
   <div class="head">
     <h2>Ten clients, no shared data</h2>
     <p>In federated learning each client trains on its own data and only sends back weights. I wrote the server, the protocol and FedAvg without a framework, to measure what happens when clients hold very different data.</p>
@@ -173,9 +173,9 @@
   </div>
 </section>
 
-<section id="tools" class="white">
+<section id="tools">
   <div class="head">
-    <h2>Three small Windows programs</h2>
+    <h2>Three Windows programs</h2>
     <p>Written in C#, with the source on GitHub. These previews use the same formulas as the programs.</p>
   </div>
   <div class="tools">
@@ -205,37 +205,30 @@
       <p class="links"><a href="https://github.com/CrimsonAzul/perf-overlay">Perf Overlay on GitHub</a></p>
     </div>
   </div>
-  <div id="more">
-    <h3>Also on GitHub</h3>
-    <ul id="repos">
-      <li data-repo="hortisdev"><a href="https://github.com/CrimsonAzul/hortisdev">HORTIS platform</a><span>Public site and job site management for a landscaping company: clients, requests, recurring maintenance, plant disease diagnosis from a photo. Next.js, TypeScript, Supabase. <a href="https://hortisdev.vercel.app">See it live</a></span><time></time></li>
-      <li data-repo="iris-mlops"><a href="https://github.com/CrimsonAzul/iris-mlops">Iris MLOps</a><span>A small classifier deployed on Azure by a full pipeline: tests, quality gate, load test, monitoring. FastAPI, GitHub Actions, MLflow, JMeter, Prometheus, Grafana.</span><time></time></li>
-    </ul>
-  </div>
 </section>
 
-<section id="path" class="tint">
+<section id="path" class="raise">
   <div class="head"><h2>My path, as a commit graph</h2></div>
   <div class="graph"><svg id="graph" aria-hidden="true"></svg>
   <ol id="log">
     <li data-lane="0" class="future"><b>Engineering degree, Computer Science and Networks</b><i>July 2027</i><p>AI and Data Science track, EMSI Marrakech.</p></li>
     <li data-lane="1" class="future next"><b>Final-year internship (PFE)</b><i>From February 2027, 6 months</i><p>This branch is open. <a href="#contact">Start it with me</a></p></li>
     <li data-lane="2" class="live"><b>Freelance developer, multiplayer video game</b><i>August 2026 to present</i><p>Ranked matchmaking for an online fighting game: player ratings, queue, cross-server matching.</p></li>
-    <li data-lane="1"><b>Full stack and AI development intern, HORTIS Landscaping</b><i>July to August 2026</i><p>Plant disease diagnosis from a photo (Gemini API, structured JSON) and a job site management platform with roles, row level security, CI and automated tests.</p></li>
+    <li data-lane="1"><b>Full stack and AI development intern, HORTIS Landscaping</b><i>July to August 2026</i><p>Plant disease diagnosis from a photo (Gemini API, structured JSON) and a job site management platform with roles, row level security, CI and automated tests. <a href="https://hortisdev.vercel.app">See the platform live</a></p></li>
     <li data-lane="1"><b>IT intern, SRM-MS Marrakech</b><i>July 2025</i><p>Deployed an internal Moodle training platform.</p></li>
     <li data-lane="0"><b>Started at EMSI Marrakech</b><i>October 2022</i><p>Machine learning, deep learning, big data, data mining, distributed systems, databases.</p></li>
     <li data-lane="0"><b>High school diploma in Physical Sciences</b><i>2022</i><p>Lycée Achoala, Azli, Marrakech.</p></li>
   </ol></div>
 </section>
 
-<section id="skills" class="white">
+<section id="skills">
   <div class="head"><h2>Skills, and where I used them</h2><p>Pick a skill to see the projects behind it, or a project to see its stack.</p></div>
   <div class="skills"><svg id="edges" aria-hidden="true"></svg><div id="skill-list"></div><div id="skill-projects"></div></div>
   <p class="spoken">I speak Arabic (native), French (C1) and English (C1).</p>
 </section>
 </main>
 
-<footer id="contact" class="azul">
+<footer id="contact" class="cool">
   <h2>Got an internship in AI, NLP or data science?</h2>
   <p>I'm looking for a 6-month final-year internship (PFE) from February 2027. I'm based in Marrakech.</p>
   <p class="cta"><a class="btn" href="https://www.linkedin.com/in/el-azzouzi-el-mehdi-ab9847364">Message me on LinkedIn</a> <a class="btn line" href="https://github.com/CrimsonAzul">See my GitHub</a></p>

@@ -1,6 +1,6 @@
 import * as core from './core.js';
 import { PASSAGES, PROJECTS, SKILLS } from './cv.js';
-import { terrain, COLOURS } from './terrain.js';
+import { terrain, COLOURS, token } from './terrain.js';
 import { setupTerminal } from './terminal.js';
 
 const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
@@ -144,49 +144,49 @@ part('hunt', () => {
   const C = core.CELLS, mapEl = $('#map'), text = $('#road-text');
   let tests = [], who, revealed = null, showAll = false, cursor = [0.5, 0.5], play = null, run = 0;
   const fresh = () => ({ you: { name: 'You', tries: 0, found: new Set() }, random: { name: 'Random search', tries: 0, found: new Set() }, evolution: { name: 'Evolution strategy', tries: 0, found: new Set() } });
-  const colour = { valid: '#ffd83d', unavoidable: '#1a0208', safe: 'rgba(255,255,255,.8)' };
+  const [gold, crimson, azul, soft, white, ground] = ['gold', 'crimson', 'azul', 'soft', 'text', 'ground'].map(token);
 
   const drawMap = canvas(mapEl, 0.62, (c, w, h) => {
     const cw = w / C, ch = h / C;
-    c.fillStyle = '#7d0a20'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#271a1b'; c.fillRect(0, 0, w, h);
     if (showAll) {
       const n = 72; revealed ??= Array.from({ length: n * n }, (_, i) => core.judge(((i % n) + 0.5) / n, (Math.floor(i / n) + 0.5) / n).kind);
-      revealed.forEach((k, i) => { if (k === 'safe') return; c.fillStyle = k === 'valid' ? '#b8641f' : '#36040f'; c.fillRect(((i % n) / n) * w, h - ((Math.floor(i / n) + 1) / n) * h, w / n + 0.6, h / n + 0.6); });
+      revealed.forEach((k, i) => { if (k === 'safe') return; c.fillStyle = k === 'valid' ? '#6d4f20' : '#67222a'; c.fillRect(((i % n) / n) * w, h - ((Math.floor(i / n) + 1) / n) * h, w / n + 0.6, h / n + 0.6); });
     }
-    c.strokeStyle = 'rgba(255,255,255,.1)'; c.lineWidth = 1; c.beginPath();
+    c.strokeStyle = 'rgba(232,235,241,.08)'; c.lineWidth = 1; c.beginPath();
     for (let i = 1; i < C; i++) { c.moveTo(i * cw, 0); c.lineTo(i * cw, h); c.moveTo(0, i * ch); c.lineTo(w, i * ch); }
     c.stroke();
-    for (const t of tests) if (t.kind === 'valid') { const x = t.cell % C, y = Math.floor(t.cell / C); c.fillStyle = colour.valid; c.fillRect(x * cw + 1, h - (y + 1) * ch + 1, cw - 2, ch - 2); }
+    for (const t of tests) if (t.kind === 'valid') { const x = t.cell % C, y = Math.floor(t.cell / C); c.fillStyle = gold; c.fillRect(x * cw + 1, h - (y + 1) * ch + 1, cw - 2, ch - 2); }
     for (const t of tests) {
       const x = t.u * w, y = h - t.w * h;
-      if (t.kind === 'safe') { c.strokeStyle = colour.safe; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, 3.5, 0, 7); c.stroke(); }
-      if (t.kind === 'unavoidable') { c.strokeStyle = '#fff'; c.lineWidth = 5; c.beginPath(); c.moveTo(x - 4, y - 4); c.lineTo(x + 4, y + 4); c.moveTo(x + 4, y - 4); c.lineTo(x - 4, y + 4); c.stroke(); c.strokeStyle = colour.unavoidable; c.lineWidth = 2.5; c.stroke(); }
-      if (t.kind === 'valid') { c.fillStyle = '#0a0d33'; c.beginPath(); c.arc(x, y, 2.5, 0, 7); c.fill(); }
+      if (t.kind === 'safe') { c.strokeStyle = soft; c.lineWidth = 1.5; c.beginPath(); c.arc(x, y, 3.5, 0, 7); c.stroke(); }
+      if (t.kind === 'unavoidable') { c.strokeStyle = ground; c.lineWidth = 5.5; c.beginPath(); c.moveTo(x - 4, y - 4); c.lineTo(x + 4, y + 4); c.moveTo(x + 4, y - 4); c.lineTo(x - 4, y + 4); c.stroke(); c.strokeStyle = crimson; c.lineWidth = 2.5; c.stroke(); }
+      if (t.kind === 'valid') { c.fillStyle = ground; c.beginPath(); c.arc(x, y, 2.5, 0, 7); c.fill(); }
     }
-    if (play) { c.strokeStyle = '#fff'; c.lineWidth = 2.5; c.beginPath(); c.arc(play.r.u * w, h - play.r.w * h, 9, 0, 7); c.stroke(); }
-    if (document.activeElement === mapEl) { const x = cursor[0] * w, y = h - cursor[1] * h; c.strokeStyle = '#fff'; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 9, y); c.lineTo(x + 9, y); c.moveTo(x, y - 9); c.lineTo(x, y + 9); c.stroke(); }
+    if (play) { c.strokeStyle = white; c.lineWidth = 2.5; c.beginPath(); c.arc(play.r.u * w, h - play.r.w * h, 9, 0, 7); c.stroke(); }
+    if (document.activeElement === mapEl) { const x = cursor[0] * w, y = h - cursor[1] * h; c.strokeStyle = white; c.lineWidth = 2; c.beginPath(); c.moveTo(x - 9, y); c.lineTo(x + 9, y); c.moveTo(x, y - 9); c.lineTo(x, y + 9); c.stroke(); }
   });
 
   const drawRoad = canvas($('#road'), w => core.clamp(w * 0.17, 110, 190), (c, w, h) => {
     const f = play && play.frames[Math.min(play.i, play.frames.length - 1)];
     const m = w / (w < 600 ? 46 : 78), ego = f ? f.ego : 0, x0 = w * 0.16, X = s => x0 + (s - ego) * m, lane = h * 0.36, mid = h * 0.7;
-    c.fillStyle = '#4d0413'; c.fillRect(0, 0, w, h);
-    c.fillStyle = '#fff'; c.fillRect(0, h * 0.1, w, 3); c.fillRect(0, h * 0.9 - 3, w, 3);
+    c.fillStyle = '#2a2223'; c.fillRect(0, 0, w, h);
+    c.fillStyle = '#8b8587'; c.fillRect(0, h * 0.1, w, 3); c.fillRect(0, h * 0.9 - 3, w, 3);
     for (let s = -((ego * m) % (9 * m)) - 9 * m; s < w; s += 9 * m) c.fillRect(s, h * 0.5 - 1.5, 4 * m, 3);
     const car = (x, y, col, glass, stop) => {
       const L = 4.6 * m, T = Math.min(2 * m, h * 0.24);
-      c.fillStyle = 'rgba(0,0,0,.3)'; c.beginPath(); c.roundRect(x - L + 3, y - T / 2 + 5, L, T, T * 0.28); c.fill();
+      c.fillStyle = 'rgba(0,0,0,.4)'; c.beginPath(); c.roundRect(x - L + 3, y - T / 2 + 5, L, T, T * 0.28); c.fill();
       c.fillStyle = col; c.beginPath(); c.roundRect(x - L, y - T / 2, L, T, T * 0.28); c.fill();
       c.fillStyle = glass; c.beginPath(); c.roundRect(x - L * 0.42, y - T * 0.38, L * 0.16, T * 0.76, 2); c.fill(); c.beginPath(); c.roundRect(x - L * 0.86, y - T * 0.36, L * 0.1, T * 0.72, 2); c.fill();
-      if (stop) { c.fillStyle = '#ff2c50'; c.fillRect(x - L - 1, y - T * 0.42, 4, T * 0.26); c.fillRect(x - L - 1, y + T * 0.16, 4, T * 0.26); }
+      if (stop) { c.fillStyle = crimson; c.fillRect(x - L - 1, y - T * 0.42, 4, T * 0.26); c.fillRect(x - L - 1, y + T * 0.16, 4, T * 0.26); }
     };
     const lead = f ? f.lead : 14, t = f ? f.t : 9, side = f ? core.clamp(1 - t / 0.55, 0, 1) : 0;
     // `lead` is the rear bumper of the other car, `ego` the front bumper of ours
-    car(X(lead) + 4.6 * m, mid - side * lane, '#ffd83d', '#0a0d33', f && f.t > 0.5 && f.lv > 0);
-    car(X(ego), mid, '#ffffff', '#2230d2', f && f.a < -1);
+    car(X(lead) + 4.6 * m, mid - side * lane, gold, ground, f && f.t > 0.5 && f.lv > 0);
+    car(X(ego), mid, azul, ground, f && f.a < -1);
     if (f && play.r.kind !== 'safe' && play.i >= play.frames.length - 1) {
-      c.fillStyle = '#fff'; c.beginPath(); for (let i = 0; i < 18; i++) { const a = (i / 18) * 6.283, r = (i % 2 ? 0.45 : 1) * h * 0.23; c.lineTo(X(ego) + Math.cos(a) * r, mid + Math.sin(a) * r); } c.closePath(); c.fill();
-      c.fillStyle = '#cf1338'; c.font = `700 ${Math.round(h * 0.1)}px Plex, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('crash', X(ego), mid); c.textAlign = 'left';
+      c.fillStyle = crimson; c.beginPath(); for (let i = 0; i < 18; i++) { const a = (i / 18) * 6.283, r = (i % 2 ? 0.45 : 1) * h * 0.23; c.lineTo(X(ego) + Math.cos(a) * r, mid + Math.sin(a) * r); } c.closePath(); c.fill();
+      c.fillStyle = ground; c.font = `700 ${Math.round(h * 0.1)}px Plex, sans-serif`; c.textAlign = 'center'; c.textBaseline = 'middle'; c.fillText('crash', X(ego), mid); c.textAlign = 'left';
     }
   });
 
@@ -356,20 +356,6 @@ part('fps', () => {
     requestAnimationFrame(tick);
   };
   new IntersectionObserver(([e]) => { const was = on; on = e.isIntersecting; if (on && !was) { n = 0; from = performance.now(); requestAnimationFrame(tick); } }).observe(out);
-});
-
-// Fresh dates from GitHub, plus any new public repo that has a description. Works without it too.
-part('repos', async () => {
-  const list = $('#repos'), SHOWN = ['hortisdev', 'iris-mlops', 'dar-en-clair', 'adversarial-av-testing', 'FederatedLearning-NonIID', 'tunedeck', 'wifi-overlay', 'perf-overlay', 'CrimsonAzul.github.io', '9zeroBOT', '9ZEROBOT2', 'DOTNET2'];
-  const r = await fetch('https://api.github.com/users/CrimsonAzul/repos?per_page=100&sort=pushed').catch(() => null);
-  if (!r?.ok) return;
-  const repos = await r.json(), when = d => 'updated ' + new Date(d).toLocaleDateString('en-GB', { month: 'long', year: 'numeric' });
-  for (const li of $$('li', list)) { const repo = repos.find(x => x.name === li.dataset.repo); if (repo) $('time', li).textContent = when(repo.pushed_at); }
-  for (const x of repos.filter(x => !x.fork && !x.archived && x.description && !SHOWN.includes(x.name))) {
-    const li = document.createElement('li'), a = document.createElement('a'), s = document.createElement('span'), t = document.createElement('time');
-    a.href = x.html_url; a.textContent = x.name; s.textContent = x.description; t.textContent = when(x.pushed_at);
-    li.append(a, s, t); list.append(li);
-  }
 });
 
 /* ---------- commit graph ---------- */

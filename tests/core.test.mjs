@@ -1,6 +1,7 @@
 // Run with: node --test tests
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
+import { readFileSync } from 'node:fs';
 import * as c from '../js/core.js';
 import { PASSAGES, SKILLS, PROJECTS } from '../js/cv.js';
 
@@ -83,17 +84,27 @@ const FOUND = [
   ['Does he know PyTorch?', 'AI and machine learning skills'], ['Has he used Docker?', 'Federated learning'],
   ['What did he do at HORTIS?', 'HORTIS internship'], ['Did the RL adversary beat CMA-ES?', 'Search results'],
   ['Any experience with games?', 'Freelance game matchmaking'], ['Does he know Java?', 'Programming languages'],
-  ['Has he deployed anything on Azure?', 'MLOps pipeline'], ['Can he use PostgreSQL?', 'Data skills'], ['Did he use Gemini?', 'Plant disease diagnosis'],
+  ['Can he use PostgreSQL?', 'Data skills'], ['Did he use Gemini?', 'Plant disease diagnosis'],
 ];
 for (const [q, title] of FOUND) test(`finds: ${q}`, () => {
   const r = c.search(index, q);
   assert.ok(r.kept.some(k => k.doc.title === title), JSON.stringify(r.hits.map(h => [h.doc.title, +h.score.toFixed(2)])));
 });
-for (const q of ['Can he cook tajine?', 'What is the capital of France?', 'Does he know Rust?', 'How old is he?', 'What salary does he want?', 'Does he have a driving licence?', 'asdf qwer', ''])
+for (const q of ['Can he cook tajine?', 'What is the capital of France?', 'Does he know Rust?', 'Has he deployed anything on Azure?', 'How old is he?', 'What salary does he want?', 'Does he have a driving licence?', 'asdf qwer', ''])
   test(`refuses: ${q || '(empty)'}`, () => {
     const r = c.search(index, q);
     assert.ok(r.refused, JSON.stringify(r.hits.map(h => [h.doc.title, +h.score.toFixed(2)])));
   });
+
+test('text stays readable on every ground, and every colour token exists', () => {
+  const css = readFileSync(new URL('../style.css', import.meta.url), 'utf8');
+  const hex = Object.fromEntries([...css.matchAll(/--([a-z-]+):(#[0-9a-f]{6})/g)].map(m => [m[1], m[2]]));
+  const lum = h => [1, 3, 5].map(i => parseInt(h.slice(i, i + 2), 16) / 255).map(v => (v <= 0.04045 ? v / 12.92 : ((v + 0.055) / 1.055) ** 2.4)).reduce((a, v, i) => a + v * [0.2126, 0.7152, 0.0722][i], 0);
+  const contrast = (a, b) => { const [x, y] = [lum(hex[a]), lum(hex[b])].sort((p, q) => q - p); return (x + 0.05) / (y + 0.05); };
+  for (const ground of ['ground', 'raise', 'panel', 'warm', 'cool']) for (const ink of ['text', 'soft', 'azul', 'gold', 'crimson']) assert.ok(contrast(ink, ground) >= 4.5, `${ink} on ${ground}: ${contrast(ink, ground).toFixed(2)}`);
+  for (const fill of ['azul', 'azul-hi']) assert.ok(contrast('ground', fill) >= 4.5, fill);
+  for (const [, name] of css.matchAll(/var\(--([a-z-]+)/g)) assert.ok(css.includes(`--${name}:`) || ['p', 'v'].includes(name), `--${name} is not defined`);
+});
 
 test('every skill link points at a listed project', () => {
   const ids = new Set(PROJECTS.map(p => p.id));

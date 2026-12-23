@@ -33,7 +33,7 @@ export const PASSAGES = [
 
   { title: 'HORTIS internship', from: 'CV, experience', to: '#path', text: 'July to August 2026: Full Stack and AI Development Intern at HORTIS Landscaping, Marrakech. I built a plant disease diagnosis tool from a photo and an internal job site management platform.', keys: 'experience intern company full stack' },
   { title: 'Plant disease diagnosis', from: 'CV, experience', to: '#path', text: 'The plant disease tool uses the Gemini API with structured JSON output: species, disease, confidence level and treatment.', keys: 'gemini vision photo plant' },
-  { title: 'Job site platform', from: 'CV, experience', to: '#more', text: 'The HORTIS platform is built with Next.js, TypeScript and Supabase/PostgreSQL: clients, requests, recurring maintenance, interactive map, roles, row level security, CI and automated tests.', keys: 'react next.js typescript supabase postgresql full stack web' },
+  { title: 'Job site platform', from: 'CV, experience', to: '#path', text: 'The HORTIS platform is built with Next.js, TypeScript and Supabase/PostgreSQL: clients, requests, recurring maintenance, interactive map, roles, row level security, CI and automated tests.', keys: 'react next.js typescript supabase postgresql full stack web' },
   { title: 'Freelance game matchmaking', from: 'CV, experience', to: '#path', text: 'Since August 2026 I work freelance on ranked matchmaking for an online fighting game: player ratings, queue and cross-server matching.', keys: 'freelance game experience multiplayer lua' },
   { title: 'SRM-MS internship', from: 'CV, experience', to: '#path', text: 'July 2025: IT Intern at SRM-MS Marrakech, where I deployed an internal Moodle training platform.', keys: 'experience intern company moodle' },
 
@@ -46,7 +46,6 @@ export const PASSAGES = [
   { title: 'TuneDeck', from: 'README, tunedeck', to: '#tools', text: 'TuneDeck is a Windows program in C# for fan curves and CPU and GPU tuning on ASUS laptops. A safety floor keeps the fans running when it gets hot, whatever the curve says.', keys: 'windows c# fan laptop gpu' },
   { title: 'Wi-Fi Overlay', from: 'README, wifi-overlay', to: '#tools', text: 'Wi-Fi Overlay is a small Windows program in C# that tells you whether your Wi-Fi or your internet line is the problem.', keys: 'windows c# network ping wifi' },
   { title: 'Perf Overlay', from: 'README, perf-overlay', to: '#tools', text: 'Perf Overlay is a tiny always-on-top readout of FPS, CPU and GPU for Windows, written in C#. It uses well under 0.1% of the CPU.', keys: 'windows c# fps performance' },
-  { title: 'MLOps pipeline', from: 'GitHub, iris-mlops', to: '#more', text: 'iris-mlops deploys an Iris classifier (FastAPI) on Azure App Service with GitHub Actions, MLflow, JMeter, Prometheus and Grafana.', keys: 'mlops azure cloud devops deployment ci/cd' },
 ];
 
 // Skill -> where it was used. Only links a public README or the CV can back up.
@@ -54,14 +53,13 @@ export const PROJECTS = [
   { id: 'dar', name: 'Dar en Clair', to: '#dar-en-clair', repo: gh('dar-en-clair') },
   { id: 'adv', name: 'Adversarial testing', to: '#adversarial', repo: gh('adversarial-av-testing') },
   { id: 'fed', name: 'Federated learning', to: '#federated', repo: gh('FederatedLearning-NonIID') },
-  { id: 'hor', name: 'HORTIS platform and plant tool', to: '#more', repo: gh('hortisdev') },
-  { id: 'mlo', name: 'Iris MLOps', to: '#more', repo: gh('iris-mlops') },
+  { id: 'hor', name: 'HORTIS internship', to: '#path', repo: gh('hortisdev') },
   { id: 'win', name: 'Windows programs', to: '#tools', repo: gh('tunedeck') },
 ];
 export const SKILLS = {
-  'AI and machine learning': [['PyTorch', 'dar adv fed'], ['Stable-Baselines3 (PPO)', 'adv'], ['Reinforcement learning', 'adv'], ['Imitation (DAgger)', 'adv'], ['Federated learning', 'fed'], ['CNNs', 'fed'], ['scikit-learn', 'adv mlo'], ['TensorFlow/Keras', '']],
+  'AI and machine learning': [['PyTorch', 'dar adv fed'], ['Stable-Baselines3 (PPO)', 'adv'], ['Reinforcement learning', 'adv'], ['Imitation (DAgger)', 'adv'], ['Federated learning', 'fed'], ['CNNs', 'fed'], ['scikit-learn', 'adv'], ['TensorFlow/Keras', '']],
   'NLP and LLMs': [['RAG', 'dar'], ['LoRA fine-tuning', 'dar'], ['Reranking', 'dar'], ['Local LLMs (Ollama)', 'dar'], ['Gemini API', 'hor dar']],
   'Data': [['PostgreSQL', 'dar hor'], ['pgvector', 'dar'], ['Supabase', 'hor'], ['Bootstrap evaluation', 'dar adv'], ['SQL', 'dar hor'], ['NumPy', 'adv fed'], ['Hadoop/MapReduce', ''], ['Power BI', '']],
-  'Programming': [['Python', 'dar adv fed mlo'], ['TypeScript', 'dar hor'], ['C#', 'win'], ['JavaScript', ''], ['Lua', ''], ['C', ''], ['C++', ''], ['Java', '']],
-  'Tools': [['FastAPI', 'dar mlo'], ['Flask', 'fed'], ['Docker', 'dar fed'], ['Next.js and React', 'dar hor'], ['GitHub Actions', 'dar fed hor mlo'], ['pytest', 'dar adv fed mlo']],
+  'Programming': [['Python', 'dar adv fed'], ['TypeScript', 'dar hor'], ['C#', 'win'], ['JavaScript', ''], ['Lua', ''], ['C', ''], ['C++', ''], ['Java', '']],
+  'Tools': [['FastAPI', 'dar'], ['Flask', 'fed'], ['Docker', 'dar fed'], ['Next.js and React', 'dar hor'], ['GitHub Actions', 'dar fed hor'], ['pytest', 'dar adv fed']],
 };
