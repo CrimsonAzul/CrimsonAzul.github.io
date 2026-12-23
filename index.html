@@ -1,179 +1,253 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Home - My E-Commerce Site</title>
-    <link rel="stylesheet" href="css/styles.css">
-    <style type="text/css">
-        .hero {
-            background-image: url('home.jpg');
-            background-size: cover;
-            background-position: center;
-            height: 100vh;
-            display: flex;
-            justify-content: center;
-            align-items: center;
-            position: relative;
-            color: #fff;
-        }
-        
-    </style>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>El Mehdi El Azzouzi, AI and data engineering student</title>
+<meta name="description" content="Interactive portfolio of El Mehdi El Azzouzi, 5th-year AI and data engineering student in Marrakech. RAG, reinforcement learning and federated learning projects you can try in the page. Open to a 6-month internship (PFE) from February 2027.">
+<link rel="canonical" href="https://crimsonazul.github.io/">
+<meta property="og:type" content="website">
+<meta property="og:url" content="https://crimsonazul.github.io/">
+<meta property="og:title" content="El Mehdi El Azzouzi">
+<meta property="og:description" content="AI and data engineering student in Marrakech. Projects you can try in the page. Open to a 6-month internship (PFE) from February 2027.">
+<meta property="og:image" content="https://crimsonazul.github.io/img/share.jpg">
+<meta name="twitter:card" content="summary_large_image">
+<meta name="theme-color" content="#2230d2">
+<link rel="icon" href="img/icon.svg" type="image/svg+xml">
+<link rel="preload" href="fonts/cmu-serif-bold.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="preload" href="fonts/plex-sans.woff2" as="font" type="font/woff2" crossorigin>
+<link rel="stylesheet" href="style.css">
+<script type="application/ld+json">
+{"@context":"https://schema.org","@type":"Person","name":"El Mehdi El Azzouzi","url":"https://crimsonazul.github.io/","jobTitle":"AI and data engineering student","address":{"@type":"PostalAddress","addressLocality":"Marrakech","addressCountry":"MA"},"affiliation":{"@type":"CollegeOrUniversity","name":"EMSI Marrakech"},"knowsLanguage":["ar","fr","en"],"sameAs":["https://github.com/CrimsonAzul","https://www.linkedin.com/in/el-azzouzi-el-mehdi-ab9847364"]}
+</script>
 </head>
 <body>
-    <div class="header">
-        <div class="container">
-            <div class="nav">
-                <a href="index.html" target="_blank">HOME</a>
-                <a href="ABOUT.html" target="_blank">ABOUT</a>
-                <a href="SHOP.html" target="_blank">SHOP</a>
-                <a href="CONTACT.html" target="_blank">CONTACT</a>
-            </div>
-            <div class="auth-buttons">
-                <button onclick="showLogin()">LOGIN</button>
-                <button onclick="showSignup()">SIGN UP</button>
-            </div>
-        </div>
+<a class="skip" href="#ask">Skip to content</a>
+
+<nav aria-label="Main">
+  <a class="me" href="#top">El Mehdi El Azzouzi</a>
+  <a class="wide" href="#ask">Ask</a>
+  <a href="#projects">Projects</a>
+  <a class="wide" href="#path">Path</a>
+  <a class="wide" href="#skills">Skills</a>
+  <a href="#contact">Contact</a>
+  <button id="term-open" type="button" aria-expanded="false" aria-controls="term">Terminal <kbd>`</kbd></button>
+  <i id="progress" aria-hidden="true"></i>
+</nav>
+
+<main>
+<header id="top" class="hero">
+  <div class="intro">
+    <h1>El Mehdi <br>El Azzouzi</h1>
+    <p class="lead">I'm a 5th-year AI and data engineering student at EMSI Marrakech. I build complete AI systems and test them on data they have never seen.</p>
+    <p class="open">Open to a 6-month final-year internship (PFE) in AI, NLP or data science from February 2027.</p>
+    <p class="cta"><a class="btn" href="#projects">Try the projects</a> <a class="btn line" href="#contact">Contact me</a></p>
+  </div>
+  <div class="scene">
+    <canvas id="surface" aria-hidden="true"></canvas>
+    <canvas id="racers" role="img" aria-label="A 3D loss surface with crimson peaks and azul valleys. Four optimisers race downhill from a point you choose."></canvas>
+  </div>
+  <div class="race">
+    <p id="race-title">Click the surface to drop four optimisers. Drag to turn it.</p>
+    <ol id="race-list"></ol>
+    <button id="race-random" class="btn line small" type="button">Drop them somewhere random</button>
+    <p class="note">Crimson is high loss, azul is low. My GitHub name is CrimsonAzul.</p>
+  </div>
+</header>
+
+<section id="ask" class="white">
+  <div class="head">
+    <h2>Ask my CV a question</h2>
+    <p>This is a small search engine running in your browser, over <span id="n-passages">my CV and READMEs</span>. It quotes its sources and refuses when they don't cover the question, the same rule my RAG project follows. There's no language model here, and nothing you type leaves the page.</p>
+  </div>
+  <div class="ask">
+    <div>
+      <form id="ask-form"><label for="ask-input">Your question, in English or French</label>
+        <div class="row"><input id="ask-input" type="text" autocomplete="off" maxlength="140" value="When is he available?"><button class="btn azul" type="submit">Ask</button></div></form>
+      <div id="ask-chips" class="chips"></div>
+      <div id="ask-answer" aria-live="polite"><blockquote>I am looking for a 6-month final-year internship (PFE) in AI, NLP or Data Science, available from February 2027.</blockquote></div>
     </div>
-    <div class="hero">
-        <div class="hero-content">
-            <h1>Welcome to Our E-Commerce Site</h1>
-            <p>Your one-stop shop for the best products</p>
-            <a href="shop.html" target="_blank">
-                <button>Start Shopping</button>
-            </a>
-        </div>
+    <div class="retrieved">
+      <h3>What it retrieved</h3>
+      <div id="ask-hits"></div>
     </div>
-    <div class="content">
-        <h2>About Our Shop</h2><br>
-        <p>At My E-Commerce Site, we offer a wide range of high-quality products to meet all your needs. From the latest in fashion to cutting-edge tech gadgets, our shop has it all. We are committed to providing the best online shopping experience, with excellent customer service and unbeatable prices.</p><br><br>
-        <br><br><h2>Sneak Peek at Our Shop</h2>
-        <div class="sneak-peek">
-            <div class="product" style="transition: transform 0.3s ease;">
-                <img src="images/1.jpg" alt="Product 1">
-                <h3>Infinix smart 7 HD X6516</h3>
-                <p>6,6" - 64 Gb + 4 GB (2+2GB) - 6,6" - Bleu</p>
-                <a href="shop.html" target="_blank">
-                    <button>View Details</button>
-                </a>
-            </div>
-            <div class="product" style="transition: transform 0.3s ease;">
-                <img src="images/2.jpg" alt="Product 2">
-                <h3>NIVEA MEN Déodorant Silver Protect</h3>
-                <p>150ml</p>
-                <a href="shop.html" target="_blank">
-                    <button>View Details</button>
-                </a>
-            </div>
-            <div class="product" style="transition: transform 0.3s ease;">
-                <img src="images/3.jpg" alt="Product 3">
-                <h3>TCL Smart TV 32" Android™ officielle FHD</h3>
-                <p>Google Assistant™ - Bluetooth™ + Support</p>
-                <a href="shop.html" target="_blank">
-                    <button>View Details</button>
-                </a>
-            </div>
-        </div>
+  </div>
+</section>
+
+<section id="projects" class="tint">
+ <article id="dar-en-clair">
+  <div class="head">
+    <h2>Dar en Clair</h2>
+    <p>A RAG assistant for Moroccan real estate law. It answers from 7 legal texts in French and Arabic, cites the exact article, and refuses when the texts don't cover the question. Everything runs on a laptop with a local LLM.</p>
+    <p class="links"><a href="https://github.com/CrimsonAzul/dar-en-clair">Code and evaluation on GitHub</a></p>
+  </div>
+  <dl class="figures">
+    <div><dt>useful answers on the held-out test set, 23 before</dt><dd>35<small> of 51</small></dd></div>
+    <div><dt>invented citations on that test set</dt><dd>0</dd></div>
+    <div><dt>trick questions refused</dt><dd>7<small> of 9</small></dd></div>
+    <div><dt>recall@5 gained by LoRA fine-tuning</dt><dd>+0.078</dd></div>
+  </dl>
+  <h3>How a question becomes an answer</h3>
+  <div id="pipe" class="pipe" role="group" aria-label="Pipeline steps"></div>
+  <p id="pipe-text" class="pipe-text" aria-live="polite"></p>
+  <div class="two">
+    <div class="calc">
+      <h3>The model reads, code computes</h3>
+      <p>I don't trust a language model with tax sums, so tested code does them. This is the same logic, with the rates of the 2026 tax code (CGI).</p>
+      <div class="tabs" id="tax-tabs" role="group" aria-label="Situation">
+        <button type="button" data-t="rent" aria-pressed="true">I rent it out</button><button type="button" data-t="sale" aria-pressed="false">I sell</button><button type="button" data-t="buy" aria-pressed="false">I buy</button>
+      </div>
+      <div id="tax-inputs"></div>
+      <p class="amount"><output id="tax-out">4,800 DH</output></p>
+      <p id="tax-why"></p>
+      <p class="note">For information only, not tax advice.</p>
     </div>
-    <div class="footer">
-        <p>&copy; 2024 My E-Commerce Site. All rights reserved.</p>
+    <figure>
+      <img src="img/dar-en-clair.webp" width="510" height="580" loading="lazy" alt="Dar en Clair interface: a question in French about tax on a 4,000 DH monthly rent, a cited answer, the amount of 4,800 DH computed by code, and the cited article of the 2026 tax code.">
+      <figcaption>The real interface, answering in French.</figcaption>
+    </figure>
+  </div>
+ </article>
+</section>
+
+<section id="adversarial" class="crimson">
+  <div class="head">
+    <h2>Can you break this driver?</h2>
+    <p>My capstone trains a reinforcement learning agent to hunt for the failures of a self-driving policy. Here's a toy version to play with. A car cuts in, then brakes. Click the map to choose how close and how hard. You score when the driver crashes and a better driver would not have.</p>
+    <p class="links"><a href="https://github.com/CrimsonAzul/adversarial-av-testing">Code and full study on GitHub</a></p>
+  </div>
+  <canvas id="road" role="img" aria-label="Top view of the road during the last test"></canvas>
+  <p id="road-text" class="road-text" aria-live="polite">Click anywhere on the map to run your first test.</p>
+  <div class="hunt">
+    <div class="mapbox">
+      <canvas id="map" tabindex="0" role="application" aria-label="Map of scenes. Left to right: gap when the car cuts in, 3 to 30 metres. Bottom to top: braking, 2 to 6 metres per second squared. Use the arrow keys to move and Enter to test."></canvas>
+      <p class="axis"><span>3 m gap</span><span>Up: harder braking</span><span>30 m gap</span></p>
     </div>
-
-    
-    <!-- Login Popup -->
-    <div class="overlay" id="overlay"></div>
-    <div class="popup" id="login-popup">
-        <h2>Login</h2>
-        <form onsubmit="return login()">
-            <input type="text" id="login-username" placeholder="Username" required>
-            <div class="password-container">
-                <input type="password" id="login-password" placeholder="Password" required>
-            </div>
-            <button type="submit">Login</button>
-            <br>
-            <button type="button" onclick="hideLogin()">Cancel</button>
-        </form>
+    <div>
+      <table class="score"><caption>Different failures found</caption>
+        <thead><tr><th scope="col">Who</th><th scope="col">Tries</th><th scope="col">Found</th></tr></thead>
+        <tbody id="score"></tbody></table>
+      <div class="buttons">
+        <button class="btn" type="button" data-hunt="random">Random, 60 tries</button>
+        <button class="btn" type="button" data-hunt="evolution">Evolution, 60 tries</button>
+        <button class="btn line" type="button" id="reveal" aria-pressed="false">Reveal the map</button>
+        <button class="btn line" type="button" id="again">Start again</button>
+      </div>
+      <ul class="key"><li><i class="k-valid"></i>Failure a better driver avoids</li><li><i class="k-un"></i>Crash the better driver can't avoid either, no points</li><li><i class="k-safe"></i>The driver coped</li></ul>
     </div>
-
-    <!-- Signup Popup -->
-    <div class="popup" id="signup-popup">
-        <h2>Sign Up</h2>
-        <form onsubmit="return signup()">
-            <input type="text" id="signup-username" name="username" placeholder="Username" required>
-            <input type="email" id="signup-email" name="email" placeholder="Email" required>
-            <div class="password-container">
-                <input type="password" id="signup-password" name="password" placeholder="Password" required>
-            </div>
-            <button type="submit">Sign Up</button>
-            <br>
-            <button type="button" onclick="hideSignup()">Cancel</button>
-        </form>
+  </div>
+  <div class="two real">
+    <div>
+      <h3>The real study: same budget, four searchers</h3>
+      <p>Unique failures found per 1,000 simulated drives in MetaDrive. Each dot is one of 10 seeds, the bar marks the mean.</p>
+      <div id="strip"></div>
     </div>
+    <figure>
+      <video id="drive" src="img/driver.mp4" poster="img/driver.jpg" muted loop playsinline preload="none" aria-label="The trained driver handling a braking car, a broken-down car and a cut-in, seen from above"></video>
+      <figcaption>The driver under test: PPO, 1.36M parameters, 98.2% success on 495 unseen scenes of the easy tier. <button id="drive-play" type="button" class="textbtn">Play</button></figcaption>
+    </figure>
+  </div>
+</section>
 
-    <script>
-        const existingUsers = [
-            { username: 'mehdi', password: 'pass' },
-        ];
+<section id="federated" class="deep">
+  <div class="head">
+    <h2>Ten clients, no shared data</h2>
+    <p>In federated learning each client trains on its own data and only sends back weights. I wrote the server, the protocol and FedAvg without a framework, to measure what happens when clients hold very different data.</p>
+    <p class="links"><a href="https://github.com/CrimsonAzul/FederatedLearning-NonIID">Code and raw runs on GitHub</a></p>
+  </div>
+  <div class="fed">
+    <div>
+      <h3>Who holds what</h3>
+      <label for="alpha">Drag to make the data uneven</label>
+      <input id="alpha" type="range" min="0" max="100" value="100" aria-describedby="alpha-text">
+      <p class="axis"><span>Even split</span><span id="alpha-text"></span><span>Very uneven</span></p>
+      <div id="shards" role="img" aria-label="Heatmap of images per class held by each client"></div>
+      <p class="note">Simulated in your browser with the same Dirichlet split as the project. Brighter means more images. <button id="deal" type="button" class="textbtn">Deal again</button></p>
+    </div>
+    <div>
+      <h3 id="fed-title">Accuracy on CIFAR-10</h3>
+      <p id="fed-text"></p>
+      <div id="curves"></div>
+      <p class="note">Real runs: mean of 3 seeds, 5-round moving average. The dashed line is centralised training.</p>
+    </div>
+  </div>
+</section>
 
-        
-        document.querySelector('.auth-buttons button:nth-child(1)').addEventListener('click', function() {
-            showLogin();
-        });
-        
+<section id="tools" class="white">
+  <div class="head">
+    <h2>Three small Windows programs</h2>
+    <p>Written in C#, with the source on GitHub. These previews use the same formulas as the programs.</p>
+  </div>
+  <div class="tools">
+    <div class="app fan">
+      <h3>TuneDeck</h3>
+      <p>Fan curves and CPU and GPU tuning for ASUS laptops. Drag a point down as far as you like: the shaded safety floor still wins.</p>
+      <div id="fan"></div>
+      <label for="temp">CPU temperature <output id="temp-out"></output></label>
+      <input id="temp" type="range" min="30" max="100" value="64">
+      <p class="links"><a href="https://github.com/CrimsonAzul/tunedeck">TuneDeck on GitHub</a></p>
+    </div>
+    <div class="app">
+      <h3>Wi-Fi Overlay</h3>
+      <p>Says whether your Wi-Fi or your internet line is the problem.</p>
+      <p class="wifi"><b id="wifi-word">GOOD</b> <span id="wifi-score">100</span></p>
+      <label for="ping">Router reply <output id="ping-out"></output></label>
+      <input id="ping" type="range" min="0" max="100" value="52">
+      <label for="rate">Router sends at <output id="rate-out"></output></label>
+      <input id="rate" type="range" min="0" max="8" value="7" step="1">
+      <p class="links"><a href="https://github.com/CrimsonAzul/wifi-overlay">Wi-Fi Overlay on GitHub</a></p>
+    </div>
+    <div class="app">
+      <h3>Perf Overlay</h3>
+      <p>A tiny FPS, CPU and GPU readout. Your browser is drawing this page at:</p>
+      <p class="fps"><b id="fps">60</b> <span>FPS</span></p>
+      <div id="fps-bars" aria-hidden="true"></div>
+      <p class="links"><a href="https://github.com/CrimsonAzul/perf-overlay">Perf Overlay on GitHub</a></p>
+    </div>
+  </div>
+  <div id="more">
+    <h3>Also on GitHub</h3>
+    <ul id="repos">
+      <li data-repo="hortisdev"><a href="https://github.com/CrimsonAzul/hortisdev">HORTIS platform</a><span>Public site and job site management for a landscaping company: clients, requests, recurring maintenance, plant disease diagnosis from a photo. Next.js, TypeScript, Supabase. <a href="https://hortisdev.vercel.app">See it live</a></span><time></time></li>
+      <li data-repo="iris-mlops"><a href="https://github.com/CrimsonAzul/iris-mlops">Iris MLOps</a><span>A small classifier deployed on Azure by a full pipeline: tests, quality gate, load test, monitoring. FastAPI, GitHub Actions, MLflow, JMeter, Prometheus, Grafana.</span><time></time></li>
+    </ul>
+  </div>
+</section>
 
-        function showLogin() {
-            document.getElementById('overlay').style.display = 'block';
-            document.getElementById('login-popup').style.display = 'block';
-        }
+<section id="path" class="tint">
+  <div class="head"><h2>My path, as a commit graph</h2></div>
+  <div class="graph"><svg id="graph" aria-hidden="true"></svg>
+  <ol id="log">
+    <li data-lane="0" class="future"><b>Engineering degree, Computer Science and Networks</b><i>July 2027</i><p>AI and Data Science track, EMSI Marrakech.</p></li>
+    <li data-lane="1" class="future next"><b>Final-year internship (PFE)</b><i>From February 2027, 6 months</i><p>This branch is open. <a href="#contact">Start it with me</a></p></li>
+    <li data-lane="2" class="live"><b>Freelance developer, multiplayer video game</b><i>August 2026 to present</i><p>Ranked matchmaking for an online fighting game: player ratings, queue, cross-server matching.</p></li>
+    <li data-lane="1"><b>Full stack and AI development intern, HORTIS Landscaping</b><i>July to August 2026</i><p>Plant disease diagnosis from a photo (Gemini API, structured JSON) and a job site management platform with roles, row level security, CI and automated tests.</p></li>
+    <li data-lane="1"><b>IT intern, SRM-MS Marrakech</b><i>July 2025</i><p>Deployed an internal Moodle training platform.</p></li>
+    <li data-lane="0"><b>Started at EMSI Marrakech</b><i>October 2022</i><p>Machine learning, deep learning, big data, data mining, distributed systems, databases.</p></li>
+    <li data-lane="0"><b>High school diploma in Physical Sciences</b><i>2022</i><p>Lycée Achoala, Azli, Marrakech.</p></li>
+  </ol></div>
+</section>
 
-        function hideLogin() {
-            document.getElementById('overlay').style.display = 'none';
-            document.getElementById('login-popup').style.display = 'none';
-        }
+<section id="skills" class="white">
+  <div class="head"><h2>Skills, and where I used them</h2><p>Pick a skill to see the projects behind it, or a project to see its stack.</p></div>
+  <div class="skills"><svg id="edges" aria-hidden="true"></svg><div id="skill-list"></div><div id="skill-projects"></div></div>
+  <p class="spoken">I speak Arabic (native), French (C1) and English (C1).</p>
+</section>
+</main>
 
+<footer id="contact" class="azul">
+  <h2>Got an internship in AI, NLP or data science?</h2>
+  <p>I'm looking for a 6-month final-year internship (PFE) from February 2027. I'm based in Marrakech.</p>
+  <p class="cta"><a class="btn" href="https://www.linkedin.com/in/el-azzouzi-el-mehdi-ab9847364">Message me on LinkedIn</a> <a class="btn line" href="https://github.com/CrimsonAzul">See my GitHub</a></p>
+  <p class="note">Plain HTML, CSS and JavaScript. No framework, no cookies, no tracking. <a href="https://github.com/CrimsonAzul/CrimsonAzul.github.io">Source of this site</a></p>
+</footer>
 
-        document.querySelector('.auth-buttons button:nth-child(2)').addEventListener('click', function() {
-            showSignup();
-        });
-
-        function showSignup() {
-            document.getElementById('overlay').style.display = 'block';
-            document.getElementById('signup-popup').style.display = 'block';
-        }
-
-        function hideSignup() {
-            document.getElementById('overlay').style.display = 'none';
-            document.getElementById('signup-popup').style.display = 'none';
-        }
-
-
-
-        function login() {
-            const username = document.getElementById('login-username').value;
-            const password = document.getElementById('login-password').value;
-
-            const user = existingUsers.find(user => user.username === username && user.password === password);
-
-            if (user) {
-                alert('Login successful!');
-                hideLogin();
-            } else {
-                alert('Invalid username or password.');
-            }
-        }
-
-        function signup() {
-            const username = document.getElementById('signup-username').value;
-            const email = document.getElementById('signup-email').value;
-            const password = document.getElementById('signup-password').value;
-
-
-
-            alert('Sign up successful!');
-            hideSignup();
-        }
-
-    </script>
+<div id="term" role="dialog" aria-label="Terminal" hidden>
+  <div class="bar"><span>visitor@crimsonazul</span><button id="term-close" type="button">Close</button></div>
+  <div id="term-out" aria-live="polite"></div>
+  <form id="term-form"><label for="term-in">$</label><input id="term-in" type="text" autocomplete="off" autocapitalize="off" spellcheck="false" aria-label="Command"></form>
+</div>
+<div id="tip" role="status" hidden></div>
+<script type="module" src="js/main.js"></script>
 </body>
 </html>
-
