@@ -1,6 +1,6 @@
-# crimsonazul.github.io
+# elazzouzi.is-a.dev
 
-My portfolio: **https://crimsonazul.github.io**
+My portfolio: **https://elazzouzi.is-a.dev**
 
 Plain HTML, CSS and JavaScript, with no framework and no build step. GitHub Pages serves the files as they are.
 
