@@ -63,8 +63,8 @@ nav kbd{color:var(--azul);margin-left:4px}
 .open{font-weight:600;max-width:27em;border-left:0}
 .race{position:absolute;inset:auto var(--gut) 24px;z-index:1;display:grid;grid-template-columns:minmax(0,1fr) auto;gap:8px 32px;align-items:end;font-size:16px;pointer-events:none}
 .race button{pointer-events:auto;grid-area:2/2;place-self:start end}
-#race-title{font-weight:600}.race .note{grid-area:1/2;text-align:right}
-#race-list{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 20px;border-top:1px solid var(--line);padding-top:10px;min-height:62px}
+#race-title{font-weight:600;grid-area:1/1/2/-1}
+#race-list{grid-column:1;display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:4px 20px;border-top:1px solid var(--line);padding-top:10px;min-height:62px}
 #race-list li{display:grid;grid-template-columns:14px auto 1fr;gap:0 10px;align-items:center;align-content:start;line-height:1.45}
 #race-list em{grid-column:2/-1}
 #race-list i{width:14px;height:14px;border-radius:50%}
@@ -214,10 +214,12 @@ footer{display:grid;gap:22px}footer p{max-width:1240px;font-size:18px;width:100%
 #tip{position:fixed;z-index:9;background:var(--panel);padding:7px 12px;border-radius:4px;font-size:15px;line-height:1.45;pointer-events:none;max-width:260px;box-shadow:0 0 0 1px var(--edge),0 6px 20px rgba(0,0,0,.5)}
 #tip[hidden]{display:none}
 
+@media(min-width:901px) and (max-width:1150px){#race-list{font-size:15px;column-gap:16px}#race-list li{column-gap:6px}#race-list b{font-size:14px}}
+@media(min-width:901px) and (max-width:1000px){#race-list b{grid-column:2}}
 @media(max-width:900px){
   .hero{display:block;min-height:0;padding-bottom:28px}
   .scene{position:relative;inset:auto;height:min(94vw,56svh);margin:4px calc(var(--gut)*-1) 0}
-  .race{position:static;grid-template-columns:minmax(0,1fr)}.race .note,.race button{grid-area:auto;text-align:left}.race button{justify-self:start}
+  .race{position:static;grid-template-columns:minmax(0,1fr)}.race button{grid-area:auto;justify-self:start}
   #race-list{grid-template-columns:minmax(0,1fr) minmax(0,1fr);min-height:112px}
   .ask,.two,.study,.fed,.tools{grid-template-columns:minmax(0,1fr)}
   .fan{grid-row:auto}#ask-answer{min-height:96px}
